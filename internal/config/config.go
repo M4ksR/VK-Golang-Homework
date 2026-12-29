@@ -6,6 +6,7 @@ type Config struct {
 	MovieBaseURL string
 	HTTPAddr     string
 	DatabaseURL  string
+	RedisAddr    string
 }
 
 func Load() Config {
@@ -15,6 +16,7 @@ func Load() Config {
 		MovieBaseURL: "https://homeworksite.site",
 		HTTPAddr:     ":8080",
 		DatabaseURL:  os.Getenv("DATABASE_URL"),
+		RedisAddr:    os.Getenv("REDIS_ADDR"),
 	}
 	if MOVIE_BASE_URL != "" {
 		config.MovieBaseURL = MOVIE_BASE_URL

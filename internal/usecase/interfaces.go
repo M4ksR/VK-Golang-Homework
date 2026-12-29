@@ -18,7 +18,15 @@ type MovieRepository interface {
 	MoviesByIDs(ctx context.Context, ids []int) ([]domain.Movie, error)
 }
 
+type MovieIndex interface {
+	Rebuild(ctx context.Context, movies []domain.Movie) error
+	FindIDs(ctx context.Context, words []string) ([]int, error)
+	GetCache(ctx context.Context, q string) ([]domain.Movie, bool, error)
+	SetCache(ctx context.Context, q string, movies []domain.Movie) error
+}
+
 type MovieUseCase interface {
+	Search(ctx context.Context, q string) ([]domain.Movie, error)
 	LoadMovies(ctx context.Context, from, to int) (domain.LoadResult, error)
 	GetLastMovie(ctx context.Context) (domain.Movie, error)
 }

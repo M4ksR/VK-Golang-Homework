@@ -65,8 +65,24 @@ func (h *Handler) loadMovies(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(result.Movies)
 }
 
+func (h *Handler) search(w http.ResponseWriter, r *http.Request) {
+	q := strings.TrimSpace(r.URL.Query().Get("q"))
+	movies, err := h.service.Search(r.Context(), q)
+	if errors.Is(err, domain.ErrEmptyQuery) {
+		http.Error(w, "Пустой запрос", http.StatusBadRequest)
+		return
+	}
+	if err != nil {
+		http.Error(w, "Ошибка поиска", http.StatusInternalServerError)
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(movies)
+}
+
 func (h *Handler) Router() http.Handler {
 	mux := http.NewServeMux()
+	mux.HandleFunc("GET /search", h.search)
 	mux.HandleFunc("GET /last-movie", h.getLastMovie)
 	mux.HandleFunc("GET /load-movies", h.loadMovies)
 	return mux

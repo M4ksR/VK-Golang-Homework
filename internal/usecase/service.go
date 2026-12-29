@@ -10,10 +10,11 @@ import (
 type Service struct {
 	provider   MovieProvider
 	repository MovieRepository
+	index      MovieIndex
 }
 
-func NewService(provider MovieProvider, repository MovieRepository) *Service {
-	return &Service{provider: provider, repository: repository}
+func NewService(provider MovieProvider, repository MovieRepository, index MovieIndex) *Service {
+	return &Service{provider: provider, repository: repository, index: index}
 }
 
 func (s *Service) findBounds(ctx context.Context) (int, int, error) {
